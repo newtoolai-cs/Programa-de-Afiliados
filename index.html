@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Afiliados de TikTok</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0a0015, #1a0033, #0d1b3e, #0a2a2a);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+        .page-wrapper {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            position: relative;
+            overflow: hidden;
+        }
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bokeh-dot {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(4px);
+            opacity: 0;
+            animation: bokehFade 4s infinite ease-in-out;
+        }
+        @keyframes bokehFade {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.6; }
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 16px 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            justify-content: center;
+        }
+        .logo-title {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .logo-tik {
+            background: linear-gradient(135deg, #25F4EE, #00C9DB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-tok {
+            background: linear-gradient(135deg, #FE2C55, #FF0050);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+            line-height: 1.15;
+        }
+        .illustration {
+            width: 80px;
+            height: 65px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+        .main-heading {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 6px;
+            color: #ffffff;
+            max-width: 320px;
+        }
+        .description {
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: #b0b0b0;
+            margin-bottom: 6px;
+            max-width: 340px;
+        }
+        .description a {
+            color: #25F4EE;
+            text-decoration: none;
+        }
+        .description a:hover {
+            text-decoration: underline;
+        }
+        .eligibility {
+            width: 100%;
+            max-width: 360px;
+            margin-bottom: 4px;
+        }
+        .eligibility-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #25F4EE;
+            margin-bottom: 6px;
+        }
+        .eligibility-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+        }
+        .check-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            background: #22C55E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+        .check-icon svg {
+            width: 12px;
+            height: 12px;
+        }
+        .eligibility-text {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #9a9a9a;
+        }
+        .eligibility-text a {
+            color: #25F4EE;
+            text-decoration: none;
+        }
+        .eligibility-text a:hover {
+            text-decoration: underline;
+        }
+        .cta-button {
+            width: 100%;
+            max-width: 360px;
+            margin-top: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #000000;
+            cursor: pointer;
+            background: linear-gradient(90deg, #25F4EE, #5BFFF3, #69E8FF);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            letter-spacing: 0.2px;
+        }
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(37, 244, 238, 0.35);
+        }
+        .cta-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(37, 244, 238, 0.25);
+        }
+        .confetti-piece {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall 2.5s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg) scale(0.3);
+            }
+        }
+        @media (max-height: 680px) {
+            .container {
+                padding: 12px 18px 12px;
+            }
+            .illustration {
+                width: 100px;
+                height: 80px;
+                margin-bottom: 10px;
+            }
+            .subtitle {
+                margin-bottom: 10px;
+                font-size: 20px;
+            }
+            .main-heading {
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+            .description {
+                font-size: 12px;
+                margin-bottom: 10px;
+            }
+            .cta-button {
+                margin-top: 10px;
+                padding: 14px 24px;
+            }
+        }
+        @media (max-width: 380px) {
+            .logo-title {
+                font-size: 30px;
+            }
+            .subtitle {
+                font-size: 20px;
+            }
+            .main-heading {
+                font-size: 18px;
+            }
+            .container {
+                padding: 16px 18px 16px;
+            }
+        }
+        @media (min-width: 481px) {
+            body {
+                background: linear-gradient(135deg, #0a0015, #1a0033, #0d1b3e, #0a2a2a);
+                background-size: 400% 400%;
+                animation: gradientShift 12s ease infinite;
+            }
+            .page-wrapper {
+                margin-top: 20px;
+                margin-bottom: 20px;
+                border-radius: 24px;
+                background: rgba(0,0,0,0.3);
+                min-height: calc(100vh - 40px);
+                box-shadow: 0 0 60px rgba(37, 244, 238, 0.08);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-overlay" id="bokehBg"></div>
+    <div class="page-wrapper">
+        <div class="container">
+            <div class="logo-title">
+                <span class="logo-tik">Tik</span><span class="logo-tok">Tok</span>
+            </div>
+            <div class="subtitle">Programa de Afiliados</div>
+            <div class="illustration">
+                <svg viewBox="0 0 80 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="40" cy="32" r="28" fill="#25F4EE" opacity="0.2"/>
+                    <text x="40" y="38" text-anchor="middle" fill="#25F4EE" font-size="24" font-weight="bold">$</text>
+                </svg>
+            </div>
+            <h1 class="main-heading">Únete al Programa Piloto para Creadores y comienza</h1>
+            <p class="description">Este programa permite a creadores prometedores monetizar en TikTok Shop antes de alcanzar los 5K seguidores estándar. Puedes publicar hasta 5 videos con compras y 3 transmisiones EN VIVO con compras cada semana. <a href="#">Más información.</a></p>
+            <div class="eligibility">
+                <h2 class="eligibility-title">Eres elegible para aplicar</h2>
+                <div class="eligibility-item">
+                    <div class="check-icon">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 3L4.5 9L2 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="eligibility-text">Cumple con nuestras Normas de la Comunidad.<br/>Al continuar, aceptas los <a href="#">Términos de Uso para Creadores de TikTok</a> y reconoces que has revisado la <a href="#">Política de Creadores de TikTok Shop</a>. La aprobación está sujeta a verificación.</p>
+                </div>
+            </div>
+            <button class="cta-button">Únete ahora</button>
+        </div>
+    </div>
+    <script>
+        const bokehBg = document.getElementById('bokehBg');
+        const colors = ['#9B59B6', '#8E44AD', '#25F4EE', '#6C3483', '#D2B4DE', '#AED6F1'];
+        for (let i = 0; i < 30; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'bokeh-dot';
+            const size = Math.random() * 8 + 3;
+            dot.style.width = size + 'px';
+            dot.style.height = size + 'px';
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.top = Math.random() * 100 + '%';
+            dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            dot.style.animationDelay = Math.random() * 4 + 's';
+            dot.style.animationDuration = (3 + Math.random() * 3) + 's';
+            bokehBg.appendChild(dot);
+        }
+        document.querySelector('.cta-button').addEventListener('click', function () {
+            const confettiColors = ['#25F4EE', '#FE2C55', '#FFD700', '#22C55E', '#9B59B6', '#FF69B4', '#00FFFF'];
+            for (let i = 0; i < 60; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                const size = Math.random() * 18 + 14;
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = -20 + 'px';
+                piece.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                piece.style.animationDelay = Math.random() * 0.6 + 's';
+                piece.style.width = size + 'px';
+                piece.style.height = size + 'px';
+                piece.style.backgroundColor = 'transparent';
+                piece.style.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+                piece.style.backgroundColor = color;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3200);
+            }
+        });
+    </script>
+</body>
+</html>
